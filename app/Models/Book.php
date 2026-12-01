@@ -12,7 +12,7 @@ class Book extends Model {
     
     protected $fillable = [
         'title',
-        'authors',
+        'author',
         'isbn',
         'category',
         'copies_available',
