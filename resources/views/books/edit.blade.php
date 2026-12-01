@@ -6,8 +6,8 @@
     <title>Edit Book</title>
 </head>
 <body>
-    <h1>Library Book Borrowing Log</h1>
-    <h2>Edit Book</h2>
+    <h1>LIBRARY BOOK BORROWING LOG</h1>
+    <h2>EDIT BOOK</h2>
 
     @if($errors->any())
         <ul>
@@ -50,6 +50,6 @@
     </form>
 
     <br>
-    <a href="{{ route('books.index') }}">Back to Books List</a>
+    <a href="{{ route('books.index') }}">Back to BOOK LIST</a>
 </body>
 </html>

@@ -47,9 +47,10 @@ class BookController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Book $book)
     {
-        //
+        $book->load('borrowings');
+        return view('books.show', compact('book'));
     }
 
     /**
@@ -82,8 +83,16 @@ class BookController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Book $book)
     {
-        //
+        if($book->borrowings()->whereNull('returned_at')->exists()) {
+            return redirect()->route('books.index')
+                ->with('error', 'Cannot delete this book because it has unreturned borrowings!');
+        }
+        
+        $book->delete();
+
+        return redirect()->route('books.index')
+            ->with('success', 'Book deleted successfully!');
     }
 }

@@ -6,8 +6,8 @@
     <title>Add New Book</title>
 </head>
 <body>
-    <h1>Library Book Borrowing Log</h1>
-    <h2>Add New Book</h2>
+    <h1>LIBRARY BOOK BORROWING LOG</h1>
+    <h2>ADD NEW BOOK</h2>
 
     @if($errors->any())
         <ul>
@@ -35,12 +35,12 @@
 
         <br><br>
 
-        <label for="category">CATEGORY:</label>
+        <label for="category">Category:</label>
         <input type="text" name="category" id="category" value="{{ old('category') }}" required>
 
         <br><br>
 
-        <label for="copies_available">AVAILABLE COPIES:</label>
+        <label for="copies_available">Available Copies:</label>
         <input type="number" name="copies_available" id="copies_available" min="0" value="{{ old('copies_available', 1) }}" required>
 
         <br><br>
@@ -50,7 +50,7 @@
 
     <br>
 
-    <a href="{{ route('books.index') }}">Back to Book List</a>
+    <a href="{{ route('books.index') }}">Back to BOOK LIST</a>
 
     
 </body>

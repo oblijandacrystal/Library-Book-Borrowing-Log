@@ -18,7 +18,7 @@ class Book extends Model {
         'copies_available',
     ];
 
-    public function borrowings(): HasMany {
+    public function borrowings() {
         return $this->hasMany(Borrowing::class);
     }
 }
