@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add New Book</title>
+    <title>New Book</title>
 </head>
 <body>
     <h1>LIBRARY BOOK BORROWING LOG</h1>
-    <h2>ADD NEW BOOK</h2>
+    <h2>NEW BOOK</h2>
 
     @if($errors->any())
         <ul>

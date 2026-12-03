@@ -10,6 +10,14 @@
     <h1>LIBRARY BOOK BORROWING LOG</h1>
     <h2>BOOK DETAILS</h2>
 
+    @if(session('success'))
+        <p>{{ session('success') }}</p>
+    @endif
+
+    @if(session('error'))
+        <p>{{ session('error') }}</p>
+    @endif
+
     <p><strong>Book ID:</strong> <span>{{ $book->id }}</span></p>
     <p><strong>Title:</strong> <span>{{ $book-> title }}</span></p>
     <p><strong>Author:</strong> <span>{{ $book-> author }}</span></p>
@@ -17,7 +25,9 @@
     <p><strong>Category:</strong> <span>{{ $book-> category }}</span></p>
     <p><strong>Available Copies:</strong><span>{{ $book-> copies_available }}</span></p>
 
-    <h2>BARROWING HISTORY</h2>
+    <a href= "{{ route('borrowings.create', $book->id) }}">Borrow This Book</a> 
+
+    <h2>BORROWING HISTORY</h2>
 
     @if($book->borrowings->isEmpty())
         <p>No borrowing records found for this book.</p>
@@ -40,7 +50,7 @@
                         <td>{{ $borrowing->borrower_id_number }}</td>
                         <td>{{ $borrowing->borrowed_at }}</td>
                         <td>{{ $borrowing->due_date }}</td>
-                        <td>{{ $borrowing->return_at ?? 'Not returned' }}</td>
+                        <td>{{ $borrowing->returned_at ?? 'Not returned' }}</td>
                     </tr>
                 @endforeach
             </tbody>
