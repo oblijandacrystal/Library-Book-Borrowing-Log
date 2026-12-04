@@ -15,3 +15,4 @@ Route::delete('/books/{book}', [BookController::class, 'destroy'])->name('books.
 
 Route::get('/books/{book}/borrow', [BorrowingController::class, 'create'])->name('borrowings.create');
 Route::post('/books/{book}/borrow', [BorrowingController::class, 'store'])->name('borrowings.store');
+Route::patch('/borrowings/{id}/return', [BorrowingController::class, 'returnBook'])->name('borrowings.return');

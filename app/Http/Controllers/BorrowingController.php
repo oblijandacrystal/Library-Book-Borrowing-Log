@@ -34,4 +34,21 @@ class BorrowingController extends Controller
         return redirect()->route('books.show', $book->id)
             ->with('success', 'Book borrowed successfully!');
     }
+
+    public function returnBook($id) {
+        $borrowing =\App\Models\Borrowing::findOrFail($id);
+
+        if($borrowing->returned_at !== null) {
+            return back()->with('error', 'This book has already been returned!');
+        }
+
+        $borrowing->update([
+            'returned_at' => now()->toDateString(),
+        ]);
+
+        $borrowing->book->increment('copies_available');
+
+        return redirect()->route('books.show', $borrowing->book_id)
+            ->with('success', 'Book returned successfully!');
+    }
 }

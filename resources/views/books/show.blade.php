@@ -40,6 +40,7 @@
                     <th>Borrower Date</th>
                     <th>Due Date</th>
                     <th>Return Date</th>
+                    <th>Details</th>
                 </tr>
             </thead>
 
@@ -48,9 +49,25 @@
                     <tr>
                         <td>{{ $borrowing->borrower_name }}</td>
                         <td>{{ $borrowing->borrower_id_number }}</td>
-                        <td>{{ $borrowing->borrowed_at }}</td>
-                        <td>{{ $borrowing->due_date }}</td>
-                        <td>{{ $borrowing->returned_at ?? 'Not returned' }}</td>
+                        <td>{{ \Carbon\Carbon::parse($borrowing->borrowed_at)->format('F j, Y') }}</td>
+                        <td>{{ \Carbon\Carbon::parse($borrowing->due_date)->format('F j, Y') }}</td>
+                        <td>{{ $borrowing->returned_at 
+                                ? \Carbon\Carbon::parse($borrowing->returned_at)->format('F j, Y') 
+                                : 'Not returned' }}</td>
+
+                        <td>
+                            @if($borrowing->returned_at == null)
+                                <form action="{{ route('borrowings.return', $borrowing->id) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    
+                                    <button type="submit">RETURN BOOK</button>
+                                </form>
+                            
+                            @else
+                                Returned
+                            @endif
+                        </td>
                     </tr>
                 @endforeach
             </tbody>
