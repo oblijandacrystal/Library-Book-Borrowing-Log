@@ -1,58 +1,93 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+                                                            TITLE: LIBRARY BOOK BORROWING LOG
+DEVELOPER: OBLIJANDA, CRYSTAL CARRYLE A.
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Setup Instructions
 
-## About Laravel
+1. Clone the Repository                 
+        Open terminal and run:           
+            git clone https://github.com/oblijandacrystal/Library-Book-Borrowing-Log.git
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+2. Navigate to the Project Directory                
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+        cd Library-Book-Borrowing-Log
+    
+3. Install Dependencies
+        
+        composer install
+    
+4. Configure the Environmental File
+        
+        Create a .env file in the project root directory.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+        Add the following configuration: 
+            
+            APP_NAME=Laravel
+            APP_ENV=local
+            APP_KEY=
+            APP_DEBUG=true
+            APP_URL=http://localhost:8000
 
-## Learning Laravel
+            DB_CONNECTION=pgsql
+            DB_HOST=127.0.0.1
+            DB_PORT=5432
+            DB_DATABASE=library_log
+            DB_USERNAME=postgres
+            DB_PASSWORD=your_password
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+    Note: Replace your_password with your own PostgreSQL password. Make sure you have created a PostgreSQL database named library_log.
+        
+        Generate the application key:
+            
+            php artisan key:generate
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+5. Run Mirgration and Seeders
+        
+        php artisan migrate --seed
+    
+    This command will creates the database tables and insert the sample books and borrowing records.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+6. Start the Server      
+        php artisan serve    
+            This opens your browser and visit:           
+                https://172.0.0.1:8000
+    
+Screenshots of each main page:
 
-## Agentic Development
+1. Book List Page
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+    ![Book List Page](books-list.png)
 
-```bash
-composer require laravel/boost --dev
+2. Add Book Page
+    
+    ![Add Book Page](add-books.png)
 
-php artisan boost:install
-```
+3. Edit Book Page
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+    ![Edit Book Page](edit-books.png)
 
-## Contributing
+4. Book Details Page
+    
+    ![Book Details Page](book-details.png)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+5. Borrowings Page
+    
+    ![Borrowings Page](borrow-book.png)
 
-## Code of Conduct
+6. Add Borrowing Page
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+    ![Add Borrowing Page_Listing_Borrower](borrow_a_book.png)
 
-## Security Vulnerabilities
+    ![Add Borrowing Page_Showing_History](<borrow_a_book (2).png>)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+7. Borrowing Log    
+    ALL:
+        ![Borrowing Log_ALL](borrowing_log_all.png)
 
-## License
+    BORROWED:
+        ![Borrowing Log_BORROWED](borrowing_log_borrowed.png)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+    OVERDUE:
+        ![Borrowing Log_OVERDUE](borrowing_log_overdue.png)
+
+    RETURNED:
+        ![Borrowing Log_RETURNED](borrowing_log_returned.png)
