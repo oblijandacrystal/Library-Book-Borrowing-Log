@@ -4,10 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Book</title>
+
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
+
 <body>
+
+    @include('partials.sidebar')
+    <main class="main-content">
+
     <h1>LIBRARY BOOK BORROWING LOG</h1>
     <h2>EDIT BOOK</h2>
+
+    <a href="{{ route('books.index') }}" class="back-link">
+    ← Back to Book List
+    </a>
 
     @if($errors->any())
         <ul>
@@ -17,7 +28,7 @@
         </ul>
     @endif
 
-    <form action="{{ route('books.update', $book->id) }}" method="POST">
+    <form action="{{ route('books.update', $book->id) }}" method="POST" class="book-form">
         @csrf
         @method('PUT')
 
@@ -50,6 +61,8 @@
     </form>
 
     <br>
-    <a href="{{ route('books.index') }}">Back to BOOK LIST</a>
+</main>
+
+    <script src="{{ asset('js/sidebar.js') }}"><script>
 </body>
 </html>

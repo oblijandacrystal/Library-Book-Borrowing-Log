@@ -3,24 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Library</title>
+    <title>Book List</title>
+
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
+
+    @include('partials.sidebar')
+    <main class="main-content">
+
     <h1>LIBRARY BOOK BORROWING LOG</h1>
     <h2>BOOK LIST</h2>
 
-    @if(session('success')) 
-        <p>{{ session('success') }}</p>
+   @if(session('success'))
+        <div class="alert-overlay">
+            <div class="alert-message success-message">
+                <span class="success-icon">✓</span>
+
+                <h3>Success!</h3>
+
+                <p>{{ session('success') }}</p>
+
+                <button type="button"
+                    onclick="this.parentElement.parentElement.remove()">
+                    OK
+                </button>
+            </div>
+        </div>
     @endif
 
     @if(session('error'))
-        <p>{{ session('error') }}</p>
+        <div class="alert-overlay">
+            <div class="alert-message">
+                <span class="alert-icon">!</span>
+                <h3>Unable to Delete Book</h3>
+                <p>{{ session('error') }}</p>
+                <button type="button" onclick="this.parentElement.parentElement.remove()">
+                    OK
+                </button>
+            </div>
+        </div>
     @endif
 
     @if($books->isEmpty())
-        <p>No books is available</p>
+        <p class="empty-books-message">
+            No books is available
+        </p>
     @else
-        <table border="1" cellpadding="10">
+    
+        <table class="book-table">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -29,7 +60,6 @@
                     <th>ISBN</th>
                     <th>Category</th>
                     <th>Available Copies</th>
-                    <th>Manage</th>
                     <th>Details</th>
                 </tr>
             </thead>
@@ -45,7 +75,9 @@
                         <td>{{ $book->copies_available }}</td>
 
                         <td>
-                            <a href="{{ route('books.edit', $book->id) }}">Edit</a>
+                            <div class="action-buttons">
+
+                            <a href="{{ route('books.edit', $book->id) }}" class="action-edit">Edit</a>
 
                             <form action="{{ route('books.destroy', $book->id) }}" 
                                 method="POST"
@@ -57,16 +89,20 @@
 
                                 <button type="submit">Delete</button>
                             </form>
-                        </td> 
 
-                            <td>
-                                <a href="{{ route('books.show', $book->id) }}">View</a>
-                            </td>  
+
+                                <a href="{{ route('books.show', $book->id) }}" class="action-view">View</a>
+                            </div>
+                        </td> 
                     </tr>
+                      
                 @endforeach
             </tbody>
         </table>
     @endif
+    </main>
+
+    <script src="{{ asset('js/sidebar.js') }}"></script>
 
 </body>
 </html>

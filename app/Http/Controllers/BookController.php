@@ -85,14 +85,14 @@ class BookController extends Controller
      */
     public function destroy(Book $book)
     {
-        if($book->borrowings()->whereNull('returned_at')->exists()) {
+        if ($book->borrowings()->whereNull('returned_at')->exists()) {
             return redirect()->route('books.index')
                 ->with('error', 'Cannot delete this book because it has unreturned borrowings!');
         }
-        
+
         $book->delete();
 
         return redirect()->route('books.index')
             ->with('success', 'Book deleted successfully!');
-    }
+        }
 }

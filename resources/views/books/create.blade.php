@@ -4,24 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New Book</title>
+    
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
+
+    @if ($errors->has('isbn'))
+        <div class="alert-overlay">
+            <div class="alert-message">
+                <span class="alert-icon">!</span>
+                <h3>Duplicate ISBN!</h3>
+                <p>{{ $errors->first('isbn') }}</p>
+                <button type="button"
+                    onclick="this.parentElement.parentElement.remove()">
+                    OK
+                </button>
+            </div>
+        </div>
+    @endif
+
+    @include('partials.sidebar')
+
+    <main class="main-content">
+
     <h1>LIBRARY BOOK BORROWING LOG</h1>
     <h2>NEW BOOK</h2>
 
+    <a href="{{ route('books.index') }}" class="back-link">
+    ← Back to Book List
+    </a>
+
     @if($errors->any())
         <ul>
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
+            @foreach($errors->getMessages() as $field => $messages)
+                @if($field !== 'isbn')
+                    @foreach($messages as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                @endif
             @endforeach
-        <ul>
+        </ul>
     @endif
 
-    <form action="{{ route('books.store') }}" method="POST">
+    <form action="{{ route('books.store') }}" method="POST" class="book-form">
         @csrf
 
         <label for="title">Book Title:</label>
-        <input type="text" name="title" id="title" value="{{ old('title') }}" require>
+        <input type="text" name="title" id="title" value="{{ old('title') }}" required>
 
         <br><br>
 
@@ -49,9 +78,9 @@
     </form>
 
     <br>
+    </main>
 
-    <a href="{{ route('books.index') }}">Back to BOOK LIST</a>
-
+    <script src="{{ asset('js/sidebar.js') }}"></script>
     
 </body>
 </html>

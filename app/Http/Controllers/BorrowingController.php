@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Book;
+use App\Models\Borrowing;
 use Illuminate\Http\Request;
 
 class BorrowingController extends Controller
@@ -50,5 +51,25 @@ class BorrowingController extends Controller
 
         return redirect()->route('books.show', $borrowing->book_id)
             ->with('success', 'Book returned successfully!');
+    }
+
+    public function index(Request $request) {
+        $query = Borrowing::with('book');
+            
+        if($request->status === 'returned') {
+            $query->whereNotNull('returned_at');
+
+        } elseif($request->status === 'borrowed') {
+            $query->whereNull('returned_at')
+                ->whereDate('due_date', '>=', today());
+
+        } elseif($request->status === 'overdue') {
+            $query->whereNull('returned_at')
+                ->whereDate('due_date', '<', today());
+        }
+
+        $borrowings = $query->latest()->get();
+
+        return view('borrowings.index', compact('borrowings'));
     }
 }

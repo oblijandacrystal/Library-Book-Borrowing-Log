@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class BorrowingSeeder extends Seeder {
     public function run(): void {
 
-        $books = Book::all();
+        $books = Book::orderBy('id')->get();
 
         foreach($books->skip(4)->take(4) as $book) {
             Borrowing::factory() 

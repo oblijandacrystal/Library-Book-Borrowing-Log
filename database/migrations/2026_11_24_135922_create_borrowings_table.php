@@ -14,7 +14,7 @@ return new class extends Migration
 
             $table->foreignId('book_id')
                   ->constrained()
-                  ->restrictOnDelete();
+                  ->cascadeOnDelete();
 
             $table->string('borrower_name');
             $table->string('borrower_id_number')->nullable();
