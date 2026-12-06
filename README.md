@@ -54,40 +54,22 @@ Setup Instructions
 Screenshots of each main page:
 
 1. Book List Page
-
-    ![Book List Page](books-list.png)
+    ![alt text](screenshots/books-list.png)
 
 2. Add Book Page
-    
-    ![Add Book Page](add-books.png)
+    ![alt text](screenshots/add-book.png)
 
 3. Edit Book Page
-
-    ![Edit Book Page](edit-books.png)
+    ![alt text](screenshots/edit-books.png)
 
 4. Book Details Page
-    
-    ![Book Details Page](book-details.png)
+    ![alt text](screenshots/book-details.png)
 
 5. Borrowings Page
-    
-    ![Borrowings Page](borrow-book.png)
+    ![alt text](screenshots/borrowings.png)
 
 6. Add Borrowing Page
-
-    ![Add Borrowing Page_Listing_Borrower](borrow_a_book.png)
-
-    ![Add Borrowing Page_Showing_History](<borrow_a_book (2).png>)
+    ![alt text](screenshots/add-borrowing.png)
 
 7. Borrowing Log    
-    ALL:
-        ![Borrowing Log_ALL](borrowing_log_all.png)
-
-    BORROWED:
-        ![Borrowing Log_BORROWED](borrowing_log_borrowed.png)
-
-    OVERDUE:
-        ![Borrowing Log_OVERDUE](borrowing_log_overdue.png)
-
-    RETURNED:
-        ![Borrowing Log_RETURNED](borrowing_log_returned.png)
+    ![alt text](screenshots/borrowing-filters.png)
