@@ -1,4 +1,4 @@
-                                    TITLE: LIBRARY BOOK BORROWING LOG
+                                     TITLE: LIBRARY BOOK BORROWING LOG
 DEVELOPER: OBLIJANDA, CRYSTAL CARRYLE A.
 
 Setup Instructions
